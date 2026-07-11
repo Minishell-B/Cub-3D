@@ -1,0 +1,16 @@
+Para testar movimentação e colisão
+
+NO ./textures/north.xpm
+SO ./textures/south.xpm
+WE ./textures/west.xpm
+EA ./textures/east.xpm
+
+F 45,40,40
+C 10,10,12
+
+11111111111
+10000000001
+10110001101
+10110E01101
+10000000001
+11111111111

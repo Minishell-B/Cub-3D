@@ -1,0 +1,16 @@
+Multiple Spawns (Para testar jogadores duplicados)
+Tem um N e um S no mesmo arquivo. Como o jogo é em primeira pessoa, o parse precisa barrar isso.
+
+NO ./textures/north.xpm
+SO ./textures/south.xpm
+WE ./textures/west.xpm
+EA ./textures/east.xpm
+
+F 45,40,40
+C 10,10,12
+
+111111
+100101
+101S01
+1100N1
+111111

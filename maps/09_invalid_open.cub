@@ -1,0 +1,16 @@
+(Para testar furo na parede)
+O mapa tem um 0 vazando para o espaço vazio. O programa deve obrigatoriamente abortar e imprimir o erro.
+
+NO ./textures/north.xpm
+SO ./textures/south.xpm
+WE ./textures/west.xpm
+EA ./textures/east.xpm
+
+F 45,40,40
+C 10,10,12
+
+111111
+100101
+101000
+1100N1
+111111

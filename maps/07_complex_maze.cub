@@ -1,0 +1,21 @@
+Para estressar o parse e o motor gráfico
+
+NO ./textures/north.xpm
+SO ./textures/south.xpm
+WE ./textures/west.xpm
+EA ./textures/east.xpm
+
+F 45,40,40
+C 10,10,12
+
+        1111111111
+       110000000011
+      1100111111001
+     11011      101
+    11011   11111011
+    1001   110000001
+    1011111100111101
+    10000000011  101
+    1111111111   101111
+                 1000E1
+                 111111

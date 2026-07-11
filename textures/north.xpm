@@ -1,0 +1,14 @@
+/* XPM */
+static char * north_xpm[] = {
+"8 8 2 1 ",
+"R c #FF0000",
+"B c #000000",
+"BBBBBBBB",
+"BRRRRRRB",
+"BRRRRRRB",
+"BRRRRRRB",
+"BRRRRRRB",
+"BRRRRRRB",
+"BRRRRRRB",
+"BBBBBBBB"
+};

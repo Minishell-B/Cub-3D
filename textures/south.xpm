@@ -1,0 +1,14 @@
+/* XPM */
+static char * south_xpm[] = {
+"8 8 2 1 ",
+"A c #0000FF",
+"B c #000000",
+"BBBBBBBB",
+"BAAAAAAB",
+"BAAAAAAB",
+"BAAAAAAB",
+"BAAAAAAB",
+"BAAAAAAB",
+"BAAAAAAB",
+"BBBBBBBB"
+};
