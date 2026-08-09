@@ -1,0 +1,14 @@
+objects/
+objects_bonus/
+cub3D
+.bonus
+.mandatory
+*.o
+*.a
+*.d
+*.dSYM/
+
+# arquivos do sistema
+.DS_Store
+*.swp
+*~

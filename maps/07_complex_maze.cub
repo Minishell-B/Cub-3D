@@ -1,5 +1,3 @@
-Para estressar o parse e o motor gráfico
-
 NO ./textures/north.xpm
 SO ./textures/south.xpm
 WE ./textures/west.xpm
