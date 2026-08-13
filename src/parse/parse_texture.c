@@ -12,10 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** The length given to ft_strncmp includes the '\0', so the comparison
-** is exact: "NOX" or "N" do not match "NO".
-*/
 static int	element_id(char *id)
 {
 	if (ft_strncmp(id, "NO", 3) == 0)
@@ -64,10 +60,6 @@ static void	store_element(t_cub *cub, int id, char *value)
 		exit_error(cub, "missing or unreadable texture", *slot);
 }
 
-/*
-** Each element is an identifier followed by a single value, separated
-** by one or more spaces. Any extra token is an error.
-*/
 static void	parse_one_element(t_cub *cub, char *line, int *seen)
 {
 	char	**token;
@@ -92,11 +84,6 @@ static void	parse_one_element(t_cub *cub, char *line, int *seen)
 	cub->tmp_split = NULL;
 }
 
-/*
-** Reads the six elements, in any order, skipping blank lines. Returns
-** the index of the first line after the last element: from there on,
-** whatever remains is the map.
-*/
 int	parse_elements(t_cub *cub, char **lines)
 {
 	int	seen[EL_COUNT];

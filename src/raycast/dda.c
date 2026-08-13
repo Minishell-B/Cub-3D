@@ -12,10 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** Sets the step direction (-1 or 1) and the initial distance to the
-** first grid line, on each axis.
-*/
 void	calc_step_side_dist(t_cub *cub)
 {
 	t_ray	*r;
@@ -45,11 +41,6 @@ void	calc_step_side_dist(t_cub *cub)
 	}
 }
 
-/*
-** Emergency exit for the DDA. Without it, a ray escaping through a hole
-** in the map would keep stepping and read past the grid until it
-** segfaults.
-*/
 int	ray_out_of_map(t_cub *cub)
 {
 	t_ray	*r;
@@ -62,9 +53,6 @@ int	ray_out_of_map(t_cub *cub)
 	return (0);
 }
 
-/*
-** Advances the ray to the next grid line, on whichever axis is closer.
-*/
 static void	dda_step(t_ray *r)
 {
 	if (r->side_dist.x < r->side_dist.y)
@@ -81,11 +69,6 @@ static void	dda_step(t_ray *r)
 	}
 }
 
-/*
-** Steps from cell to cell until it hits something solid or leaves the
-** map. Floor and open doors let the ray through; everything else stops
-** it, including the space that surrounds an irregular maze.
-*/
 void	perform_dda(t_cub *cub)
 {
 	t_ray	*r;
@@ -107,11 +90,6 @@ void	perform_dda(t_cub *cub)
 	}
 }
 
-/*
-** Fisheye-corrected distance, on-screen wall height and the exact hit
-** point on the wall. The floors on perp_wall_dist and line_height keep
-** a division by zero and an int overflow out of the way.
-*/
 void	calc_wall_height(t_cub *cub)
 {
 	t_ray	*r;

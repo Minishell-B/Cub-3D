@@ -12,11 +12,6 @@
 
 #include "../include/cub3d.h"
 
-/*
-** Writes the colour straight into the right byte of the image. The
-** bound check turns any drawing outside the screen into a no-op
-** instead of corrupting memory.
-*/
 void	my_mlx_pixel_put(t_img *img, int x, int y, int color)
 {
 	char	*dst;
@@ -27,12 +22,6 @@ void	my_mlx_pixel_put(t_img *img, int x, int y, int color)
 	*(unsigned int *)dst = color;
 }
 
-/*
-** Measures how long the previous frame took and turns the per second
-** speeds into the step to apply on this frame. Everything downstream
-** keeps reading player.move_speed and player.rot_speed as a plain per
-** frame step, so no other function needs to know about timing.
-*/
 void	update_delta_time(t_cub *cub)
 {
 	struct timeval	tv;
@@ -51,11 +40,6 @@ void	update_delta_time(t_cub *cub)
 	cub->player.rot_speed = ROT_SPEED * delta;
 }
 
-/*
-** A whole frame. mlx_put_image_to_window is the last statement and the
-** only one in the project: everything that has to be drawn is already
-** in the buffer by the time the image reaches the window.
-*/
 void	render_frame(t_cub *cub)
 {
 	raycast_engine(cub);

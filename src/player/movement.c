@@ -12,12 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** A cell is walkable only if it is floor, a spawn marker or an open
-** door. Space, wall, closed door and anything outside the grid block
-** the player. The bound checks come before indexing the array,
-** otherwise a map with a hole would lead to a segfault.
-*/
 int	is_walkable(t_cub *cub, double x, double y)
 {
 	char	cell;
@@ -34,11 +28,6 @@ int	is_walkable(t_cub *cub, double x, double y)
 	return (0);
 }
 
-/*
-** The player is not a point: this checks the four corners of a box of
-** side 2 * COLL_MARGIN around the target. Without it the camera slides
-** into the wall and the texture stretches over the whole screen.
-*/
 int	can_move(t_cub *cub, double x, double y)
 {
 	if (!is_walkable(cub, x + COLL_MARGIN, y + COLL_MARGIN))
@@ -52,11 +41,6 @@ int	can_move(t_cub *cub, double x, double y)
 	return (1);
 }
 
-/*
-** Walks forward (dir = 1) or backward (dir = -1). Each axis is tested
-** separately so the player can slide along a wall instead of sticking
-** to it.
-*/
 void	move_player(t_cub *cub, int dir)
 {
 	t_player	*p;
@@ -72,11 +56,6 @@ void	move_player(t_cub *cub, int dir)
 		p->pos.y = next_y;
 }
 
-/*
-** Side step: right (dir = 1) or left (dir = -1). It uses the vector
-** perpendicular to dir, whose length is 1. Using plane instead would
-** make side stepping 34% slower, since plane is 0.66 long (the FOV).
-*/
 void	strafe_player(t_cub *cub, int dir)
 {
 	t_player	*p;
@@ -92,10 +71,6 @@ void	strafe_player(t_cub *cub, int dir)
 		p->pos.y = next_y;
 }
 
-/*
-** Applies every key currently held, once per frame. Two of them at the
-** same time work, so diagonal movement is possible.
-*/
 void	update_player(t_cub *cub)
 {
 	if (cub->keys.forward)

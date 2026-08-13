@@ -12,10 +12,6 @@
 
 #include "../include/cub3d.h"
 
-/*
-** The scene is parsed before any window is created, so a bad .cub file
-** fails without ever opening MiniLibX.
-*/
 int	main(int argc, char **argv)
 {
 	t_cub	cub;

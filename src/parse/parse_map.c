@@ -12,9 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** Skips the blank lines that separate the elements from the map.
-*/
 static int	first_map_line(t_cub *cub, char **lines, int i)
 {
 	while (lines[i] && is_blank_line(lines[i]))
@@ -24,11 +21,6 @@ static int	first_map_line(t_cub *cub, char **lines, int i)
 	return (i);
 }
 
-/*
-** Finds the last line holding content, then checks whether any blank
-** line sits before it. Blank lines at the end of the file are fine,
-** but a gap in the middle of the map is an error.
-*/
 static int	map_height(t_cub *cub, char **lines, int start)
 {
 	int	i;
@@ -70,11 +62,6 @@ static int	map_width(char **lines, int start, int height)
 	return (width);
 }
 
-/*
-** Pads the row with spaces up to the widest line. Normalising the grid
-** into a perfect rectangle simplifies everything downstream: collision,
-** DDA and validation can index it without checking each row length.
-*/
 static char	*pad_line(t_cub *cub, char *src, int width)
 {
 	char	*out;

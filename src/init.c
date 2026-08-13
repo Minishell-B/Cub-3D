@@ -12,10 +12,6 @@
 
 #include "../include/cub3d.h"
 
-/*
-** MiniLibX root pointer and window. On failure exit_error frees
-** whatever already exists before quitting.
-*/
 void	init_window(t_cub *cub)
 {
 	cub->mlx_ptr = mlx_init();
@@ -26,10 +22,6 @@ void	init_window(t_cub *cub)
 		exit_error(cub, "could not create the window", NULL);
 }
 
-/*
-** The image used as a back buffer. size is filled in here because
-** my_mlx_pixel_put relies on those bounds to never write outside.
-*/
 void	init_buffer(t_cub *cub)
 {
 	cub->buffer.size.x = W_WIDTH;

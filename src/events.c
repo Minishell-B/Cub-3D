@@ -12,12 +12,6 @@
 
 #include "../include/cub3d.h"
 
-/*
-** KeyPress only switches the key flag on. The movement itself happens
-** once per frame, in game_loop. Otherwise the game would depend on the
-** X11 keyboard auto-repeat, which waits about half a second before
-** repeating and makes diagonal movement impossible.
-*/
 int	key_press(int key, t_cub *cub)
 {
 	if (key == KEY_ESC)
@@ -58,22 +52,12 @@ int	key_release(int key, t_cub *cub)
 	return (0);
 }
 
-/*
-** MiniLibX does not keep the window contents: once the window is
-** covered and exposed again, the X server repaints it black. Redrawing
-** on Expose is what keeps the image consistent through minimize and
-** restore.
-*/
 int	on_expose(t_cub *cub)
 {
 	render_frame(cub);
 	return (0);
 }
 
-/*
-** One frame: apply every key currently held, redraw, and push the
-** buffer to the window.
-*/
 int	game_loop(t_cub *cub)
 {
 	update_delta_time(cub);

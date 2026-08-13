@@ -12,11 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** Picks the texture from the wall face the ray hit. A closed door has
-** its own texture; DOOR_SHUT never reaches here in the mandatory build
-** because the parser rejects that character.
-*/
 int	get_wall_texture_index(t_cub *cub)
 {
 	if (cub->ray.hit_cell == DOOR_SHUT)
@@ -32,11 +27,6 @@ int	get_wall_texture_index(t_cub *cub)
 	return (TEX_WE);
 }
 
-/*
-** Turns the hit point into a texture column and computes the vertical
-** step. It uses the real texture dimensions, so any .xpm size works,
-** not just 64x64.
-*/
 void	setup_texture_math(t_cub *cub)
 {
 	t_ray	*r;
@@ -54,11 +44,6 @@ void	setup_texture_math(t_cub *cub)
 		* r->step_tex;
 }
 
-/*
-** Ceiling and floor are painted column by column, only on the band the
-** wall does not cover. Every screen pixel is written exactly once per
-** frame, instead of filling the whole screen before drawing.
-*/
 void	draw_ceiling(t_cub *cub, int x)
 {
 	int	y;
@@ -83,10 +68,6 @@ void	draw_floor(t_cub *cub, int x)
 	}
 }
 
-/*
-** Draws the wall column, darkening the north and south faces to give a
-** sense of depth.
-*/
 void	draw_wall(t_cub *cub, int x)
 {
 	t_ray	*r;

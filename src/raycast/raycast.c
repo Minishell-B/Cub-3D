@@ -12,11 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** Builds the ray for screen column x. camera_x runs from -1 on the
-** left edge to +1 on the right edge. delta_dist gets 1e30 when a
-** direction component is zero, so the ray never advances on that axis.
-*/
 void	init_ray_math(t_cub *cub, int x)
 {
 	t_ray	*r;

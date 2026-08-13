@@ -12,10 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** The name must end in ".cub" and have something before the extension,
-** so a file called exactly ".cub" is rejected.
-*/
 static int	valid_filename(char *file)
 {
 	int	len;
@@ -26,10 +22,6 @@ static int	valid_filename(char *file)
 	return (ft_strncmp(file + len - 4, ".cub", 5) == 0);
 }
 
-/*
-** First pass: only counts the lines, so the array can be sized once
-** and the second pass needs no realloc.
-*/
 static int	count_file_lines(char *file)
 {
 	int		fd;
@@ -51,9 +43,6 @@ static int	count_file_lines(char *file)
 	return (count);
 }
 
-/*
-** Second pass: reads the n lines, already stripped of the line ending.
-*/
 static void	fill_lines(char **lines, char *file, int n)
 {
 	int	fd;
@@ -88,11 +77,6 @@ static char	**read_file_lines(t_cub *cub, char *file)
 	return (lines);
 }
 
-/*
-** Parsing order: check the name, read the whole file, read the six
-** configuration elements, build the grid, validate the map and finally
-** place the player.
-*/
 void	parse_scene(t_cub *cub, char *file)
 {
 	char	**lines;

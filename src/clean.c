@@ -12,10 +12,6 @@
 
 #include "../include/cub3d.h"
 
-/*
-** Releases everything owned by the map struct: the grid itself and the
-** texture paths. Safe to call on a zeroed struct.
-*/
 void	free_map_grid(t_cub *cub)
 {
 	int	i;
@@ -41,10 +37,6 @@ void	free_map_grid(t_cub *cub)
 	cub->map.ea_path = NULL;
 }
 
-/*
-** Destroys the loaded textures. Each slot is checked on its own because
-** the array may be half filled if load_textures fails midway.
-*/
 void	destroy_textures(t_cub *cub)
 {
 	int	i;
@@ -61,11 +53,6 @@ void	destroy_textures(t_cub *cub)
 	}
 }
 
-/*
-** Master cleanup. Destroys the images, closes the window and frees the
-** MiniLibX display, which is required on Linux/X11. Without mlx_ptr
-** there is nothing from MiniLibX to destroy.
-*/
 void	free_all(t_cub *cub)
 {
 	free_map_grid(cub);
@@ -87,9 +74,6 @@ void	free_all(t_cub *cub)
 	cub->mlx_ptr = NULL;
 }
 
-/*
-** Clean exit through ESC or the window close button.
-*/
 int	close_game(t_cub *cub)
 {
 	free_all(cub);
@@ -97,11 +81,6 @@ int	close_game(t_cub *cub)
 	return (0);
 }
 
-/*
-** Single error exit, in the format required by the subject: "Error\n"
-** followed by an explicit message, both on stderr. Frees everything
-** before quitting. The detail argument is optional and may be NULL.
-*/
 void	exit_error(t_cub *cub, char *msg, char *detail)
 {
 	ft_putstr_fd("Error\n", 2);

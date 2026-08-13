@@ -12,10 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** The camera plane is always perpendicular to the direction and 0.66
-** long, which gives a field of view of about 66 degrees.
-*/
 static void	set_vectors(t_player *p, double dx, double dy)
 {
 	p->dir.x = dx;
@@ -24,14 +20,6 @@ static void	set_vectors(t_player *p, double dx, double dy)
 	p->plane.y = dx * 0.66;
 }
 
-/*
-** Aims the camera according to the spawn letter, then replaces that
-** letter with floor in the grid, so the player cell becomes ordinary
-** ground to collision and to the DDA.
-** move_speed and rot_speed are left at zero on purpose: they are the
-** per frame step, recomputed by update_delta_time before any movement
-** can happen.
-*/
 void	init_player(t_cub *cub)
 {
 	if (cub->player.orientation == 'N')

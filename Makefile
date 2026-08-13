@@ -12,18 +12,12 @@
 
 NAME        = cub3D
 
-# Stamps recording which of the two versions is currently built.
-# Without them a "make" after a "make bonus" would not relink, and the
-# evaluator would test the mandatory part with the bonus binary.
 MAND_STAMP  = .mandatory
 BONUS_STAMP = .bonus
 
 CC          = cc
 CFLAGS      = -Wall -Wextra -Werror
 
-# **************************************************************************** #
-#                                 DIRECTORIES                                  #
-# **************************************************************************** #
 
 SRC_DIR     = src
 OBJ_DIR     = objects
@@ -34,9 +28,7 @@ LIB_DIR     = lib
 LIBFT_DIR   = $(LIB_DIR)/libft
 MLX_DIR     = $(LIB_DIR)/mlx
 
-# **************************************************************************** #
-#                                  LIBRARIES                                   #
-# **************************************************************************** #
+
 
 LIBFT       = $(LIBFT_DIR)/libft.a
 MLX_LIB     = $(MLX_DIR)/libmlx_Linux.a
@@ -47,11 +39,8 @@ INCLUDES    = -I$(INC_DIR) -I$(LIBFT_DIR) -I$(MLX_DIR)
 
 HEADERS     = $(INC_DIR)/cub3d.h
 
-# **************************************************************************** #
-#                                   SOURCES                                    #
-# **************************************************************************** #
 
-# Sources shared by both parts
+
 SRCS = \
 	$(SRC_DIR)/main.c \
 	$(SRC_DIR)/init.c \
@@ -72,10 +61,9 @@ SRCS = \
 	$(SRC_DIR)/parse/player_init.c \
 	$(SRC_DIR)/parse/parse_utils.c
 
-# Mandatory only: do-nothing versions of the bonus hooks
 SRCS_MAND = $(SRC_DIR)/no_bonus.c
 
-# Bonus only: minimap, doors and mouse look
+
 SRCS_BONUS = \
 	$(SRC_DIR)/bonus/minimap_bonus.c \
 	$(SRC_DIR)/bonus/doors_bonus.c \
@@ -87,18 +75,12 @@ OBJS   = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o) \
 OBJS_B = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR_B)/%.o) \
          $(SRCS_BONUS:$(SRC_DIR)/%.c=$(OBJ_DIR_B)/%.o)
 
-# **************************************************************************** #
-#                                    COLORS                                    #
-# **************************************************************************** #
 
 GREEN   = \033[0;32m
 RED     = \033[0;31m
 BLUE    = \033[0;34m
 RESET   = \033[0m
 
-# **************************************************************************** #
-#                                     RULES                                    #
-# **************************************************************************** #
 
 all: $(MAND_STAMP)
 
@@ -110,14 +92,14 @@ $(MLX_LIB):
 	@echo "$(BLUE)Compiling MiniLibX...$(RESET)"
 	@$(MAKE) -C $(MLX_DIR) > /dev/null 2>&1
 
-# Mandatory part
+
 $(MAND_STAMP): $(LIBFT) $(MLX_LIB) $(OBJS)
 	@$(CC) $(CFLAGS) $(OBJS) $(LIBFT) $(MLX_FLAGS) -o $(NAME)
 	@rm -f $(BONUS_STAMP)
 	@touch $(MAND_STAMP)
 	@echo "$(GREEN)✔ $(NAME) compiled successfully!$(RESET)"
 
-# Bonus part: same executable, with minimap, doors and mouse look
+
 bonus: $(BONUS_STAMP)
 
 $(BONUS_STAMP): $(LIBFT) $(MLX_LIB) $(OBJS_B)
@@ -134,9 +116,6 @@ $(OBJ_DIR_B)/%.o: $(SRC_DIR)/%.c $(HEADERS)
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
-# Norm check. MiniLibX is a third party library shipped with the
-# project and was never norm compliant, so only the code actually
-# written for cub3D is checked: src/, include/ and the libft.
 norm:
 	@norminette $(SRC_DIR) $(INC_DIR) $(LIBFT_DIR)
 

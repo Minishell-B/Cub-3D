@@ -30,10 +30,6 @@ static void	draw_tile(t_cub *cub, int sx, int sy, int color)
 	}
 }
 
-/*
-** Anything outside the grid, and any space, is drawn as void, so the
-** outline of the maze is visible on the minimap.
-*/
 static int	cell_color(t_cub *cub, int mx, int my)
 {
 	char	cell;
@@ -52,10 +48,6 @@ static int	cell_color(t_cub *cub, int mx, int my)
 	return (C_MINI_FLOOR);
 }
 
-/*
-** Draws a window of MINI_RAD cells around the player, who always stays
-** at the centre. That way a large map never overflows the screen.
-*/
 static void	draw_cells(t_cub *cub)
 {
 	t_vec_i	offset;
@@ -80,10 +72,6 @@ static void	draw_cells(t_cub *cub)
 	}
 }
 
-/*
-** The player is a square at the centre, with a short line pointing
-** where the camera looks.
-*/
 static void	draw_player_marker(t_cub *cub, int cx, int cy)
 {
 	int	i;
@@ -109,9 +97,6 @@ static void	draw_player_marker(t_cub *cub, int cx, int cy)
 	}
 }
 
-/*
-** Toggled on and off with the M key.
-*/
 void	draw_minimap(t_cub *cub)
 {
 	int	center;

@@ -12,13 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** Applies the 2D rotation matrix to the direction vector and to the
-** camera plane. Both must turn together or the field of view skews.
-** A positive angle turns right, a negative one turns left. Taking the
-** angle as a parameter is what lets the mouse reuse this function with
-** a fractional step.
-*/
 void	rotate_camera(t_cub *cub, double angle)
 {
 	t_player	*p;

@@ -27,9 +27,6 @@ void	free_str_array(char **arr)
 	free(arr);
 }
 
-/*
-** A line counts as blank when it holds nothing but spaces and tabs.
-*/
 int	is_blank_line(char *s)
 {
 	int	i;
@@ -46,13 +43,6 @@ int	is_blank_line(char *s)
 	return (1);
 }
 
-/*
-** A map line starts with '0' or '1', ignoring indentation. An element
-** identifier always starts with a letter, so this tells the two
-** regions of the file apart. Without it, a missing element would make
-** the parser treat the first map line as configuration and complain
-** about that line instead of reporting the missing element.
-*/
 int	is_map_line(char *s)
 {
 	int	i;
@@ -63,11 +53,6 @@ int	is_map_line(char *s)
 	return (s[i] == CELL_FLOOR || s[i] == CELL_WALL);
 }
 
-/*
-** Strips the '\n' left by get_next_line and also the '\r' of files
-** saved on Windows. Without it a texture path would carry a trailing
-** '\r' and the open would fail.
-*/
 void	strip_eol(char *s)
 {
 	int	len;
@@ -82,11 +67,6 @@ void	strip_eol(char *s)
 	}
 }
 
-/*
-** A directory opens fine with O_RDONLY on Linux, but reading it fails
-** with EISDIR. Since stat is not in the list of allowed functions,
-** this is how a readable regular file is told apart from a directory.
-*/
 int	is_readable_file(char *file)
 {
 	int		fd;

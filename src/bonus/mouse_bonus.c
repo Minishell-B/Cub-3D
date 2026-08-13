@@ -12,18 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** Rotates by how far the pointer moved since the previous event, not
-** by its distance to the centre of the window. That distinction
-** matters: mlx_mouse_move is asynchronous, so several motion events
-** can arrive before the pointer is actually back at the centre, and
-** measuring from the centre would apply that same large offset once
-** per event, turning one flick into a full spin.
-** The pointer is only warped back when it gets close to a border,
-** which keeps the turning endless while making the warp rare enough
-** not to interfere. MOUSE_MAX_STEP caps a single jump, so a sudden
-** move or a warp still in flight cannot spin the camera.
-*/
 static int	on_mouse_move(int x, int y, t_cub *cub)
 {
 	int	delta;

@@ -12,11 +12,6 @@
 
 #include "../include/cub3d.h"
 
-/*
-** Loads one texture and stores its real width and height in tex->size.
-** Those values used to be read and thrown away, while the rest of the
-** code assumed 64x64: any other size then read past the buffer.
-*/
 void	load_one_texture(t_cub *cub, int id, char *path)
 {
 	t_img	*tex;
@@ -32,12 +27,6 @@ void	load_one_texture(t_cub *cub, int id, char *path)
 			&tex->line_len, &tex->endian);
 }
 
-/*
-** Paths come from the .cub file. The loading order follows the
-** e_texture_id enum and must match what get_wall_texture_index
-** returns, otherwise a wall face gets the wrong texture.
-** load_door_texture does nothing in the mandatory build.
-*/
 void	load_textures(t_cub *cub)
 {
 	load_one_texture(cub, TEX_NO, cub->map.no_path);
@@ -47,10 +36,6 @@ void	load_textures(t_cub *cub)
 	load_door_texture(cub);
 }
 
-/*
-** Clamps the coordinates to the real texture size instead of assuming
-** 64x64, so the image buffer is never read out of bounds.
-*/
 int	get_tex_color(t_img *tex, int x, int y)
 {
 	char	*dst;

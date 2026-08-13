@@ -12,12 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** Reads one colour channel without allocating anything. Rejects an
-** empty field, a non numeric value and anything above 255. The range
-** check sits inside the loop so the int can never overflow, however
-** absurd the input is.
-*/
 static int	read_channel(t_cub *cub, char *s, int *i)
 {
 	int	value;
@@ -38,10 +32,6 @@ static int	read_channel(t_cub *cub, char *s, int *i)
 	return (value);
 }
 
-/*
-** Format required by the subject: R,G,B with the three channels in
-** [0,255]. Packed into the 0xRRGGBB integer MiniLibX expects.
-*/
 void	parse_color(t_cub *cub, char *str, int *dst)
 {
 	int	i;

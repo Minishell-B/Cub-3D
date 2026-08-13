@@ -12,10 +12,6 @@
 
 #include "../../include/cub3d.h"
 
-/*
-** The accepted character set comes from map_charset, which the bonus
-** build widens to also allow the door.
-*/
 static void	check_chars(t_cub *cub)
 {
 	int	x;
@@ -35,10 +31,6 @@ static void	check_chars(t_cub *cub)
 	}
 }
 
-/*
-** Stores the position at the centre of the cell (hence the +0.5) and
-** requires exactly one player: neither zero nor two.
-*/
 static void	find_spawn(t_cub *cub)
 {
 	int	x;
@@ -67,10 +59,6 @@ static void	find_spawn(t_cub *cub)
 		exit_error(cub, "the map must hold exactly one player", NULL);
 }
 
-/*
-** A walkable cell touching the border of the grid, or sitting next to
-** a space, means the maze leaks into the void.
-*/
 static void	check_cell(t_cub *cub, int x, int y)
 {
 	char	**grid;
@@ -86,13 +74,6 @@ static void	check_cell(t_cub *cub, int x, int y)
 		exit_error(cub, "the map is not closed by walls", NULL);
 }
 
-/*
-** Walks every walkable cell and requires its four neighbours to be
-** inside the grid and different from a space. If every walkable cell
-** passes, no route leads outside: the map is closed. This is
-** equivalent to a flood fill, but without recursion, so there is no
-** risk of blowing the stack on a large map.
-*/
 static void	check_closed(t_cub *cub)
 {
 	int	x;
