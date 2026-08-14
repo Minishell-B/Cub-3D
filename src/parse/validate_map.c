@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   validate_map.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: brendos- <brendos-@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: chagas <chagas@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 16:20:00 by brendos-          #+#    #+#             */
-/*   Updated: 2026/08/09 18:00:00 by brendos-         ###   ########.fr       */
+/*   Updated: 2026/08/14 02:41:20 by chagas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,16 +14,18 @@
 
 static void	check_chars(t_cub *cub)
 {
-	int	x;
-	int	y;
+	char	*charset;
+	int		x;
+	int		y;
 
+	charset = map_charset();
 	y = 0;
 	while (y < cub->map.size.y)
 	{
 		x = 0;
 		while (x < cub->map.size.x)
 		{
-			if (!ft_strchr(map_charset(), cub->map.grid[y][x]))
+			if (!ft_strchr(charset, cub->map.grid[y][x]))
 				exit_error(cub, "invalid character in the map", NULL);
 			x++;
 		}
@@ -64,13 +66,14 @@ static void	check_cell(t_cub *cub, int x, int y)
 	char	**grid;
 
 	grid = cub->map.grid;
-	if (x == 0 || y == 0)
+	if (x == 0 || y == 0
+		|| x == cub->map.size.x - 1
+		|| y == cub->map.size.y - 1)
 		exit_error(cub, "the map is not closed by walls", NULL);
-	if (x == cub->map.size.x - 1 || y == cub->map.size.y - 1)
-		exit_error(cub, "the map is not closed by walls", NULL);
-	if (grid[y - 1][x] == ' ' || grid[y + 1][x] == ' ')
-		exit_error(cub, "the map is not closed by walls", NULL);
-	if (grid[y][x - 1] == ' ' || grid[y][x + 1] == ' ')
+	if (grid[y - 1][x] == ' '
+		|| grid[y + 1][x] == ' '
+		|| grid[y][x - 1] == ' '
+		|| grid[y][x + 1] == ' ')
 		exit_error(cub, "the map is not closed by walls", NULL);
 }
 

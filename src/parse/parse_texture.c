@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_texture.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: brendos- <brendos-@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: chagas <chagas@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 13:25:08 by brendos-          #+#    #+#             */
-/*   Updated: 2026/08/09 18:00:00 by brendos-         ###   ########.fr       */
+/*   Updated: 2026/08/14 01:27:04 by chagas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,9 @@ static char	**texture_slot(t_cub *cub, int id)
 		return (&cub->map.so_path);
 	if (id == EL_WE)
 		return (&cub->map.we_path);
-	return (&cub->map.ea_path);
+	if (id == EL_EA)
+		return (&cub->map.ea_path);
+	return (NULL);
 }
 
 static void	store_element(t_cub *cub, int id, char *value)

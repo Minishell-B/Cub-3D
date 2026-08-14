@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: brendos- <brendos-@student.42sp.org.br>    +#+  +:+       +#+        */
+/*   By: chagas <chagas@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/09 16:20:00 by brendos-          #+#    #+#             */
-/*   Updated: 2026/08/09 18:00:00 by brendos-         ###   ########.fr       */
+/*   Updated: 2026/08/14 01:27:32 by chagas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ int	is_readable_file(char *file)
 		return (0);
 	ret = (int)read(fd, buf, 1);
 	close(fd);
-	if (ret < 0)
+	if (ret <= 0)
 		return (0);
 	return (1);
 }
